@@ -309,6 +309,7 @@ Format: `- [ ] **ID** Action — Pre: … | Artifact: … | Verify: … | Accept
   - Evidence: 2026-10-22 · Market weighted average, confidence, feasibility readiness, analog ratio capped, and unavailable=null verified
 - [x] **P4-04** Aggregation, bounds, ranking, flags — Pre: P4-03 | Verify: ENG-07, 08, 14, 15 | Accept: pass incl. property tests
   - Evidence: 2026-10-22 · Bounds invariant `scoreLower <= score <= scoreUpper` holds; `NEAR_TIE` and `LOW_COVERAGE` flags verified
+  - Maintenance evidence from 2026-12-24 · ENG-08 now normalizes using the full available weight before rounding the reported values. The regression covers positive coverage that rounds to zero. All 85 unit and integration tests passed with an isolated PostgreSQL 16 database.
 - [x] **P4-05** Greedy selection with dependency fixpoint and trade-off reasons — Pre: P4-04 | Verify: ENG-05, 06 | Accept: pass
   - Evidence: 2026-10-22 · Multi-pass dependency selection, `REM_BUDGET_INSUFFICIENT`, shortfall minor, tradeoff winners attribution verified
 - [x] **P4-06** Variants/baseline + comparison attribution — Pre: P4-05 | Verify: ENG-16, 17 | Accept: equivalence property holds

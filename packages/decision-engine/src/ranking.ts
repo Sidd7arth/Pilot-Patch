@@ -58,16 +58,16 @@ export function rankProposals(
     let scoreLower: number | null = null;
     let scoreUpper: number | null = null;
 
-    if (coverage > 0) {
-      score = round6(weightedScoreSum / coverage);
+    if (availableWeightSum > 0) {
+      score = round6(weightedScoreSum / availableWeightSum);
       scoreLower = round6(weightedScoreSum);
-      scoreUpper = round6(scoreLower + (1.0 - coverage));
+      scoreUpper = round6(weightedScoreSum + (1.0 - availableWeightSum));
 
       // Guard bounds invariant: lower <= score <= upper
       if (score < scoreLower) score = scoreLower;
       if (score > scoreUpper) score = scoreUpper;
 
-      if (coverage < minCoverage) {
+      if (availableWeightSum < minCoverage) {
         flags.push('LOW_COVERAGE');
       }
     } else {

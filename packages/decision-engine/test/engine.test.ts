@@ -228,6 +228,32 @@ describe('Phase 4: Deterministic Decision Engine (ENG-01..ENG-21)', () => {
   // -------------------------------------------------------------------------
   // ENG-01: Hash Stability & Helpers
   // -------------------------------------------------------------------------
+
+  it('ENG-08: scores available criteria even when reported coverage rounds to zero', () => {
+    const feasibilityWeight = 0.0000001;
+    const output = runDecision({
+      ...baseInput,
+      signals: [],
+      weights: {
+        cultural_relevance: 1 - feasibilityWeight,
+        feasibility: feasibilityWeight,
+        evidence_confidence: 0,
+        commercial_evidence: 0,
+        stakeholder_priority: 0,
+      },
+    });
+    const rankings =
+      output.variants.qloo_informed?.rankings.filter((r) => r.status !== 'excluded') ?? [];
+
+    expect(rankings.length).toBeGreaterThan(0);
+    for (const ranking of rankings) {
+      expect(ranking.coverage).toBe(0);
+      expect(ranking.score).toBe(ranking.criteria.feasibility.value);
+      expect(ranking.flags).toContain('LOW_COVERAGE');
+      expect(ranking.flags).not.toContain('NO_EVIDENCE');
+    }
+  });
+
   it('ENG-01: Produces deterministic, stable SHA-256 hash regardless of object key ordering', () => {
     const hash1 = computeInputHash(baseInput);
 
