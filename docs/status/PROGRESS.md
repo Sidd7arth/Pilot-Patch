@@ -11,11 +11,19 @@
 - **Phase 7 Status**: **VERIFIED / COMPLETE** (Playwright E2E 15/15 pass, primary real scenario 12/12 pass, secret checks pass)
 - **Phase 8 Status**: **VERIFIED / COMPLETE** (Builds pass, deployment smoke check pass, README and MIT license)
 - **Phase 9 Status**: **VERIFIED / COMPLETE** (PRD audit, security audit, claim integrity 0 violations, `FINAL_REPORT.md`)
-- **Last Updated**: 2026-10-30
+- **Last Updated**: 2026-12-24
 
 ---
 
 ## 1. Latest Test Run Table (TESTING.md §14)
+
+### Test run on 2026-12-24 · P4-04 scoring precision
+
+- pnpm test passed all 85 tests across 12 files after the migrations ran on isolated PostgreSQL 16.
+- pnpm typecheck, pnpm lint, and pnpm check:secrets passed.
+- pnpm build and pnpm check:bundle passed.
+- pnpm format:check reported Windows checkout line endings. Running it with --end-of-line auto passed.
+- Live Qloo calls and Playwright scenarios were outside this scoring change's verification.
 
 ### Test Run: 2026-10-30 (Pre-Submission Audit, Qloo Live Check & E2E Verification — commit b43bb4e)
 - **typecheck**: **PASS** (6/6 projects, 0 errors, TS 5.7 strict)
